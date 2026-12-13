@@ -4,6 +4,8 @@ from pathlib import Path
 import environ
 from corsheaders.defaults import default_headers
 
+from config.database import database_config
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 env = environ.Env()
 environ.Env.read_env(BASE_DIR / ".env", overwrite=False)
@@ -56,8 +58,16 @@ TEMPLATES = [
 ]
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
-DATABASES = {"default": env.db("DATABASE_URL")}
-DATABASES["default"]["CONN_MAX_AGE"] = 60
+DATABASE_TARGET = env("DATABASE_TARGET", default="legacy")
+DATABASES = {
+    "default": database_config(
+        DATABASE_TARGET,
+        legacy_url=env("DATABASE_URL", default=""),
+        local_url=env("LOCAL_DATABASE_URL", default=""),
+        supabase_url=env("SUPABASE_DATABASE_URL", default=""),
+        conn_max_age=env.int("DATABASE_CONN_MAX_AGE", default=60),
+    )
+}
 AUTH_USER_MODEL = "users.User"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -130,10 +140,47 @@ SIMPLE_JWT = {
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "SURNOVA-API",
-    "DESCRIPTION": "API compartida de SURNOVA Web y SURNOVAAPP. Importes en HNL.",
+    "DESCRIPTION": (
+        "API compartida de SURNOVA Web y SURNOVAAPP. Importes en HNL.\n\n"
+        "**Público:** no requiere iniciar sesión ni enviar JWT. "
+        "**JWT requerido:** inicia sesión y coloca el access token en Authorize "
+        "(Swagger añade el prefijo Bearer). "
+        "**JWT opcional:** el carrito admite visitantes con X-Cart-Token y clientes con JWT.\n\n"
+        "Django Admin vive en /admin/ y usa sesión y permisos de personal; "
+        "sus páginas HTML no son endpoints de esta API."
+    ),
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
+    "TAGS": [
+        {
+            "name": "Catálogo público",
+            "description": "Lectura pública de categorías, marcas, productos y banners. Sin JWT.",
+        },
+        {
+            "name": "Autenticación",
+            "description": (
+                "Registro e inicio de sesión públicos. Renovación con refresh token en el cuerpo, "
+                "sin access token. Cierre de sesión con JWT y refresh token propio."
+            ),
+        },
+        {
+            "name": "Carrito",
+            "description": (
+                "JWT opcional. Para visitantes, guarda el X-Cart-Token de la respuesta y "
+                "reenvíalo en las siguientes solicitudes para conservar el mismo carrito. "
+                "Con JWT se utiliza el carrito del cliente; enviar además X-Cart-Token "
+                "permite adoptar el carrito anónimo."
+            ),
+        },
+        {
+            "name": "Cuenta del cliente",
+            "description": (
+                "JWT requerido. Perfil, checkout y consulta de pedidos propios. "
+                "El token de otro cliente no concede acceso a estos datos."
+            ),
+        },
+    ],
     "ENUM_NAME_OVERRIDES": {
         "OrderStatusEnum": "common.schema.order_status_choices",
         "CartStatusEnum": "common.schema.cart_status_choices",

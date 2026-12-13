@@ -1,7 +1,7 @@
 """SURNOVA identity and permission-aware navigation for Django Admin."""
 
 from django.templatetags.static import static
-from django.urls import reverse_lazy
+from django.urls import reverse
 
 
 def can_view(request, app_label, model_name):
@@ -14,7 +14,7 @@ def nav_item(title, icon, app_label, model_name):
     return {
         "title": title,
         "icon": icon,
-        "link": reverse_lazy(f"admin:{app_label}_{model_name}_changelist"),
+        "link": lambda request: reverse(f"admin:{app_label}_{model_name}_changelist"),
         "permission": lambda request: can_view(request, app_label, model_name),
     }
 
@@ -23,7 +23,7 @@ UNFOLD = {
     "SITE_TITLE": "SURNOVA · Administración",
     "SITE_HEADER": "SURNOVA",
     "SITE_SUBHEADER": "Administración",
-    "SITE_URL": reverse_lazy("admin:index"),
+    "SITE_URL": lambda request: reverse("admin:index"),
     "SITE_LOGO": lambda request: static("surnova/favicon.svg"),
     "SITE_FAVICONS": [
         {
@@ -76,7 +76,7 @@ UNFOLD = {
                     {
                         "title": "Inicio",
                         "icon": "space_dashboard",
-                        "link": reverse_lazy("admin:index"),
+                        "link": lambda request: reverse("admin:index"),
                     }
                 ]
             },
@@ -84,6 +84,9 @@ UNFOLD = {
                 "title": "Catálogo",
                 "items": [
                     nav_item("Productos", "inventory_2", "catalog", "product"),
+                    nav_item(
+                        "Promociones principales", "view_carousel", "catalog", "mainpromotion"
+                    ),
                     nav_item("Categorías", "category", "catalog", "category"),
                     nav_item("Marcas", "layers", "catalog", "brand"),
                     nav_item("Variantes", "style", "catalog", "productvariant"),

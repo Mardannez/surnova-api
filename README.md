@@ -1,5 +1,9 @@
 # SURNOVA-API
 
+Despliegue de la API en Vercel, separado del frontend: [guía de Vercel](docs/VERCEL.md).
+
+Para alternar entre PostgreSQL en Docker y el proyecto Supabase **surnovadb**, consulta [la guía de perfiles y migración](docs/SUPABASE.md). El selector `scripts/use_database.py local|supabase` valida la conexión y cambia el destino sin sincronizar datos. Las pruebas siempre utilizan Docker.
+
 Repositorio: [Mardannez/surnova-api](https://github.com/Mardannez/surnova-api).
 
 API REST compartida por **SURNOVA Web** y **SURNOVAAPP (React Native / Expo)**. Django Admin es el panel administrativo inicial. Todos los clientes utilizan los mismos endpoints y reglas de negocio.
@@ -108,6 +112,17 @@ Swagger y ReDoc requieren acceso a sus recursos CDN. Para autorizar Swagger, usa
 - Cliente `cliente@example.test`, sin privilegios administrativos.
 
 No hay contraseña predeterminada ni superusuario demo. Configura la contraseña del cliente con `changepassword`, o establece `DEMO_CUSTOMER_PASSWORD` antes de crear el cliente por primera vez. Las ejecuciones posteriores preservan stock, precios, contraseñas y cambios administrativos. No se descargan imágenes; no había recursos locales apropiados. Puedes subirlas desde Admin. El comando se rechaza en settings de producción.
+
+## Organización de Swagger
+
+En `/api/docs/` las operaciones se agrupan en **Catálogo público**, **Autenticación**, **Carrito** y **Cuenta del cliente**. Cada operación indica su acceso en el título:
+
+- **[Público]**: no requiere iniciar sesión ni enviar JWT. Incluye el catálogo, el registro y el login.
+- **[Sin access JWT]**: la renovación no requiere `Authorization`, pero sí un refresh token válido en el cuerpo.
+- **[Público / JWT opcional]**: el carrito funciona con `X-Cart-Token` para visitantes o con JWT para clientes. Conserva y reenvía el token del carrito anónimo recibido en el header de respuesta.
+- **[JWT requerido]**: perfil, checkout, pedidos propios y logout. Usa **Authorize** e introduce solo el access token; Swagger añade `Bearer`. Logout también requiere el refresh propio en el cuerpo y checkout requiere `Idempotency-Key`.
+
+Los requisitos de seguridad del esquema distinguen JWT obligatorio, opcional y operaciones sin JWT. Django Admin continúa en `/admin/`, con sesiones y permisos de personal; sus páginas HTML no forman parte del esquema de la API.
 
 ## Autenticación
 
@@ -227,6 +242,89 @@ Categorías: `GET /api/v1/categories/` y `GET /api/v1/categories/{slug}/`. Marca
 | `page`, `page_size` | 20 por defecto; máximo 100 por página |
 
 Solo se muestran productos activos en categorías activas, con marca activa si tienen marca y al menos una variante activa. Las variantes e imágenes de variantes inactivas se excluyen. Se utilizan agregaciones, `select_related` y `prefetch_related` para reducir consultas. Listados paginados devuelven `count`, `next`, `previous`, `results`.
+
+## Promociones principales para el carrusel
+
+Cada diapositiva se guarda como `MainPromotion`, dentro de catálogo. Los campos del modelo y de la API están en inglés. La creación, edición, carga de imágenes y publicación se realizan desde **Admin → Promociones principales** (`/admin/catalog/mainpromotion/`).
+
+Endpoints públicos de solo lectura, sin necesidad de JWT:
+
+```http
+GET /api/v1/main-promotions/
+GET /api/v1/main-promotions/{id}/
+```
+
+El listado usa la paginación estándar (`count`, `next`, `previous`, `results`) y se ordena por `sort_order` ascendente, fecha de creación e ID. Para el carrusel, utiliza `results` y sigue `next` si hay más páginas. Solo aparecen promociones activas con imagen y con variante, producto, categoría y marca activos. Los productos sin marca siguen admitidos; en ese caso `brand` es `null`.
+
+| Datos del banner | Campos en inglés |
+| --- | --- |
+| Nombre y leyenda | `name`, `caption` |
+| Categoría y marca | `category`, `brand` (objetos del catálogo) |
+| Modelo y destino del producto | `product_model`, `product_id`, `product_slug` |
+| Variante | `variant_id`, `variant_name`, `sku` |
+| Precios | `regular_price`, `promotional_price`, `currency` |
+| Descuento calculado | `discount_percentage`, `savings` |
+| Imagen propia de la promoción | `image` (URL absoluta), `image_alt` |
+| Distintivo y mensaje de envío | `badge_text`, `shipping_text` |
+| Botón principal | `primary_button_text`, `primary_button_url` |
+| Botón secundario | `secondary_button_text`, `secondary_button_url` |
+| Orden y auditoría | `sort_order`, `created_at`, `updated_at` |
+
+Marca y modelo provienen del producto relacionado mediante `variant`. Los importes se toman de la misma variante que utiliza el checkout: `price` es el precio promocional/de venta y `compare_at_price` el precio anterior. No se duplican precios en la tabla de banners. Si no hay `compare_at_price`, ambos precios coinciden y el descuento es cero. Los cambios en el precio de una variante se reflejan en el banner en la siguiente consulta.
+
+Para cargar el ejemplo de una laptop:
+
+1. Crea su marca, categoría, producto y variante. En la variante coloca `price=28500.00` y `compare_at_price=32000.00`.
+2. En Promociones principales selecciona esa variante y completa `name` y `caption`.
+3. Sube la imagen del banner y su texto alternativo. Aplica la validación existente: JPEG/PNG/WebP, máximo 5 MB y 20 megapíxeles.
+4. Opcionalmente completa `badge_text` (“MÁS VENDIDO”), `shipping_text` (“Todo Honduras”) y los botones. Cada botón debe tener tanto texto como URL, o ambos vacíos. Las URLs admiten rutas del frontend (`/products?category=laptops`) o enlaces HTTPS; no se permiten enlaces ejecutables, relativos a protocolo ni con credenciales.
+5. Asigna `sort_order` (0, 1, 2…) y marca `is_active`. Guarda y consulta el endpoint.
+
+Ejemplo de respuesta de detalle (los textos son contenido editorial; las claves están en inglés):
+
+```json
+{
+  "id": "123e4567-e89b-42d3-a456-426614174000",
+  "name": "Potencia sin límites",
+  "caption": "Trabaja, crea y juega con la laptop perfecta para ti.",
+  "category": {
+    "id": "123e4567-e89b-42d3-a456-426614174001",
+    "name": "Laptops",
+    "slug": "laptops",
+    "description": "Laptops para trabajo y gaming",
+    "image": null
+  },
+  "brand": {
+    "id": "123e4567-e89b-42d3-a456-426614174002",
+    "name": "Lenovo",
+    "slug": "lenovo"
+  },
+  "product_id": "123e4567-e89b-42d3-a456-426614174003",
+  "product_model": "Lenovo LOQ 15 Gaming",
+  "product_slug": "lenovo-loq-15-gaming",
+  "variant_id": "123e4567-e89b-42d3-a456-426614174004",
+  "variant_name": "RTX 4060 / 16 GB RAM / 512 GB SSD",
+  "sku": "SN-LEN-001",
+  "regular_price": "32000.00",
+  "promotional_price": "28500.00",
+  "discount_percentage": "10.94",
+  "savings": "3500.00",
+  "currency": "HNL",
+  "image": "https://example.com/media/promotions/lenovo-loq-15.webp",
+  "image_alt": "Laptop Lenovo LOQ 15 Gaming",
+  "badge_text": "MÁS VENDIDO",
+  "primary_button_text": "Ver laptops",
+  "primary_button_url": "/products?category=laptops",
+  "secondary_button_text": "Todas las ofertas",
+  "secondary_button_url": "/offers",
+  "shipping_text": "Todo Honduras",
+  "sort_order": 0,
+  "created_at": "2026-11-03T10:00:00-06:00",
+  "updated_at": "2026-11-03T10:00:00-06:00"
+}
+```
+
+El porcentaje se calcula con Decimal y dos decimales: `(regular_price - promotional_price) / regular_price * 100`. El cliente puede redondear `10.94` a `11` para mostrar la etiqueta `-11%`. El ahorro del ejemplo es `3500.00`. `shipping_text` es un mensaje del banner; no modifica el costo de envío del checkout. Los endpoints y sus ejemplos están en Swagger, bajo **Catálogo público**.
 
 ## Inventario y administración
 

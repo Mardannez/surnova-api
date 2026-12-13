@@ -14,7 +14,18 @@ CART_HEADER = OpenApiParameter(
     "X-Cart-Token",
     str,
     OpenApiParameter.HEADER,
-    description="Token anónimo obtenido del header de respuesta; guardar y reenviar. Se puede adoptar al autenticar.",
+    description=(
+        "Token del carrito anónimo obtenido del header de respuesta. No es un JWT. "
+        "Guárdalo y reenvíalo para conservar el mismo carrito. "
+        "Con JWT, enviarlo permite adoptar el carrito anónimo."
+    ),
+)
+
+CART_ACCESS_DESCRIPTION = (
+    "Acceso público con JWT opcional. Sin JWT, utiliza X-Cart-Token para identificar "
+    "el carrito del visitante; la respuesta devuelve ese header. Con Authorization: "
+    "Bearer <access_token>, utiliza el carrito del cliente. Enviar ambos permite adoptar "
+    "el carrito anónimo; si el cliente ya tiene otro carrito con artículos devuelve 409."
 )
 
 
@@ -26,7 +37,14 @@ def cart_response(cart, status=200):
     return response
 
 
-@extend_schema_view(get=extend_schema(responses=CartSerializer, parameters=[CART_HEADER]))
+@extend_schema(tags=["Carrito"], description=CART_ACCESS_DESCRIPTION)
+@extend_schema_view(
+    get=extend_schema(
+        summary="[Público / JWT opcional] Consultar o iniciar carrito",
+        responses=CartSerializer,
+        parameters=[CART_HEADER],
+    )
+)
 class CartView(APIView):
     permission_classes = [AllowAny]
 
@@ -37,10 +55,12 @@ class CartView(APIView):
         )
 
 
+@extend_schema(tags=["Carrito"], description=CART_ACCESS_DESCRIPTION)
 class CartItemsView(APIView):
     permission_classes = [AllowAny]
 
     @extend_schema(
+        summary="[Público / JWT opcional] Agregar artículo al carrito",
         request=AddItemSerializer,
         responses={201: CartSerializer},
         parameters=[CART_HEADER],
@@ -61,10 +81,16 @@ class CartItemsView(APIView):
         )
 
 
+@extend_schema(tags=["Carrito"], description=CART_ACCESS_DESCRIPTION)
 class CartItemView(APIView):
     permission_classes = [AllowAny]
 
-    @extend_schema(request=UpdateItemSerializer, responses=CartSerializer, parameters=[CART_HEADER])
+    @extend_schema(
+        summary="[Público / JWT opcional] Cambiar cantidad del artículo",
+        request=UpdateItemSerializer,
+        responses=CartSerializer,
+        parameters=[CART_HEADER],
+    )
     def patch(self, request, id):
         serializer = UpdateItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -77,7 +103,11 @@ class CartItemView(APIView):
             )
         )
 
-    @extend_schema(responses=CartSerializer, parameters=[CART_HEADER])
+    @extend_schema(
+        summary="[Público / JWT opcional] Quitar artículo del carrito",
+        responses=CartSerializer,
+        parameters=[CART_HEADER],
+    )
     def delete(self, request, id):
         return cart_response(
             cart_service.update_item(
@@ -89,10 +119,15 @@ class CartItemView(APIView):
         )
 
 
+@extend_schema(tags=["Carrito"], description=CART_ACCESS_DESCRIPTION)
 class CartClearView(APIView):
     permission_classes = [AllowAny]
 
-    @extend_schema(responses=CartSerializer, parameters=[CART_HEADER])
+    @extend_schema(
+        summary="[Público / JWT opcional] Vaciar carrito",
+        responses=CartSerializer,
+        parameters=[CART_HEADER],
+    )
     def delete(self, request):
         return cart_response(
             cart_service.clear_cart(user=request.user, token=request.headers.get("X-Cart-Token"))

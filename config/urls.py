@@ -6,7 +6,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, Spec
 from rest_framework.routers import DefaultRouter
 
 from apps.carts.views import CartClearView, CartItemsView, CartItemView, CartView
-from apps.catalog.views import BrandViewSet, CategoryViewSet, ProductViewSet
+from apps.catalog.views import BrandViewSet, CategoryViewSet, MainPromotionViewSet, ProductViewSet
 from apps.orders.views import CheckoutView, OrderViewSet
 from apps.users.views import LoginView, LogoutView, MeView, RefreshView, RegisterView
 
@@ -14,6 +14,7 @@ router = DefaultRouter()
 router.register("categories", CategoryViewSet, basename="category")
 router.register("brands", BrandViewSet, basename="brand")
 router.register("products", ProductViewSet, basename="product")
+router.register("main-promotions", MainPromotionViewSet, basename="main-promotion")
 router.register("orders", OrderViewSet, basename="order")
 
 urlpatterns = [

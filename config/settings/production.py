@@ -9,7 +9,7 @@ if len(SECRET_KEY) < 50:
 if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
     raise ImproperlyConfigured("Production requires PostgreSQL.")
 if env.bool("DATABASE_SSL_REQUIRE", default=True):
-    DATABASES["default"].setdefault("OPTIONS", {})["sslmode"] = "require"
+    DATABASES["default"].setdefault("OPTIONS", {}).setdefault("sslmode", "require")
 if CACHES["default"]["BACKEND"] == "django.core.cache.backends.locmem.LocMemCache":
     raise ImproperlyConfigured(
         "Production requires a shared cache for throttling; configure Redis."

@@ -4,7 +4,7 @@ El frontend Next.js sigue separado en `https://www.surnovatech.com`. Este reposi
 
 ## Configuración incluida
 
-- Preset nativo Django, entrada `config.wsgi:application`, Python 3.12 y dependencias desde `requirements.txt`.
+- Preset nativo Django, entrada `config.wsgi:application`, Python 3.12 y dependencias declaradas en `pyproject.toml`, que Vercel prioriza. Se mantienen alineadas con `requirements/base.txt`; `requirements.txt` sigue disponible para instalaciones con pip.
 - `config.settings.vercel`: DEBUG desactivado, HTTPS, cookies seguras y conexiones sin persistencia.
 - Pooler de transacciones (6543), sin prepared statements ni cursores de servidor. Session pooler (5432) se mantiene para migraciones desde el equipo.
 - Caché compartida de Django en PostgreSQL (`surnova_cache`), protegida con RLS y sin permisos de `anon`/`authenticated`. No requiere contratar Redis.

@@ -2,6 +2,21 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
+from pathlib import Path
+
+from packaging.requirements import Requirement
+
+
+def test_vercel_runtime_dependencies_match_requirements():
+    root = Path(__file__).resolve().parents[1]
+    metadata = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    expected = {
+        str(Requirement(line))
+        for line in (root / "requirements/base.txt").read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith(("-", "#"))
+    }
+    assert {str(Requirement(item)) for item in metadata["project"]["dependencies"]} == expected
 
 
 def test_vercel_uses_shared_cache_remote_storage_and_no_persistent_connections():

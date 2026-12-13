@@ -35,7 +35,10 @@ def test_vercel_uses_shared_cache_remote_storage_and_no_persistent_connections()
         "DJANGO_TRUST_PROXY_SSL_HEADER": "True",
     }
     script = """
-import json, django
+import importlib, json, django
+# Vercel serializes application settings before django.setup().
+module = importlib.import_module('config.settings.vercel')
+json.dumps({name: getattr(module, name) for name in dir(module) if name.isupper()}, default=str)
 django.setup()
 from django.conf import settings as s
 from django.core.files.storage import default_storage

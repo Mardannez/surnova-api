@@ -1,5 +1,9 @@
 # SURNOVA-API
 
+Despliegue de la API en Vercel, separado del frontend: [guía de Vercel](docs/VERCEL.md).
+
+Para alternar entre PostgreSQL en Docker y el proyecto Supabase **surnovadb**, consulta [la guía de perfiles y migración](docs/SUPABASE.md). El selector `scripts/use_database.py local|supabase` valida la conexión y cambia el destino sin sincronizar datos. Las pruebas siempre utilizan Docker.
+
 Repositorio: [Mardannez/surnova-api](https://github.com/Mardannez/surnova-api).
 
 API REST compartida por **SURNOVA Web** y **SURNOVAAPP (React Native / Expo)**. Django Admin es el panel administrativo inicial. Todos los clientes utilizan los mismos endpoints y reglas de negocio.

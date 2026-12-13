@@ -1,12 +1,14 @@
 from pathlib import Path
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from PIL import Image, UnidentifiedImageError
 
 
 def validate_image(upload):
-    if upload.size > 5 * 1024 * 1024:
-        raise ValidationError("El tamaño máximo es 5 MB.")
+    max_bytes = getattr(settings, "MAX_IMAGE_UPLOAD_BYTES", 5 * 1024 * 1024)
+    if upload.size > max_bytes:
+        raise ValidationError(f"El tamaño máximo es {max_bytes // (1024 * 1024)} MB.")
     if Path(upload.name).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
         raise ValidationError("Solo se permiten JPEG, PNG y WebP.")
     try:

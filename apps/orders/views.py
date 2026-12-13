@@ -1,4 +1,9 @@
-from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema
+from drf_spectacular.utils import (
+    OpenApiExample,
+    OpenApiParameter,
+    extend_schema,
+    extend_schema_view,
+)
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -12,11 +17,18 @@ from .serializers import CheckoutSerializer, OrderSerializer
 from .services.checkout_service import checkout
 
 
+@extend_schema(tags=["Cuenta del cliente"])
 class CheckoutView(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "checkout"
 
     @extend_schema(
+        summary="[JWT requerido] Crear pedido desde mi carrito",
+        description=(
+            "Requiere Authorization: Bearer <access_token> e Idempotency-Key. "
+            "Para comprar desde un carrito anónimo, envía también su X-Cart-Token. "
+            "El servidor valida precios y reserva inventario de forma transaccional."
+        ),
         request=CheckoutSerializer,
         responses={201: OrderSerializer, 200: OrderSerializer},
         parameters=[
@@ -62,6 +74,19 @@ class CheckoutView(APIView):
         return Response(OrderSerializer(order).data, status=201 if created else 200)
 
 
+@extend_schema(tags=["Cuenta del cliente"])
+@extend_schema_view(
+    list=extend_schema(
+        summary="[JWT requerido] Listar mis pedidos",
+        description="Requiere Authorization: Bearer <access_token>. Solo devuelve pedidos propios.",
+    ),
+    retrieve=extend_schema(
+        summary="[JWT requerido] Consultar mi pedido",
+        description=(
+            "Requiere Authorization: Bearer <access_token>. Un pedido de otro cliente devuelve 404."
+        ),
+    ),
+)
 class OrderViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = OrderSerializer
     permission_classes = [*APIView.permission_classes, IsOwner]

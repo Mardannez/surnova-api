@@ -7,6 +7,9 @@ from django.db import models
 from common.models import TimestampedModel, UUIDModel
 from common.validators import validate_image
 
+from .services.pricing_service import discount_percentage
+from .validators import validate_promotion_link
+
 
 class Category(TimestampedModel):
     name = models.CharField(max_length=150)
@@ -125,3 +128,80 @@ class ProductImage(UUIDModel):
     def save(self, *args, **kwargs):
         self.clean()
         super().save(*args, **kwargs)
+
+
+class MainPromotion(TimestampedModel):
+    name = models.CharField(max_length=200)
+    caption = models.CharField(max_length=500)
+    variant = models.ForeignKey(
+        ProductVariant,
+        on_delete=models.PROTECT,
+        related_name="main_promotions",
+        help_text="Marca y modelo se toman del producto. price es el precio de venta; compare_at_price es el precio anterior.",
+    )
+    image = models.ImageField(upload_to="promotions/%Y/%m/", validators=[validate_image])
+    image_alt = models.CharField(max_length=250, blank=True)
+    badge_text = models.CharField(max_length=60, blank=True)
+    primary_button_text = models.CharField(max_length=60, blank=True)
+    primary_button_url = models.CharField(
+        max_length=500, blank=True, validators=[validate_promotion_link]
+    )
+    secondary_button_text = models.CharField(max_length=60, blank=True)
+    secondary_button_url = models.CharField(
+        max_length=500, blank=True, validators=[validate_promotion_link]
+    )
+    shipping_text = models.CharField(max_length=150, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["sort_order", "created_at", "id"]
+        verbose_name = "Main promotion"
+        verbose_name_plural = "Main promotions"
+        indexes = [models.Index(fields=["is_active", "sort_order"])]
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(image=""), name="main_promotion_requires_image"
+            )
+        ]
+
+    @property
+    def regular_price(self) -> Decimal:
+        return self.variant.compare_at_price or self.variant.price
+
+    @property
+    def promotional_price(self) -> Decimal:
+        return self.variant.price
+
+    @property
+    def discount_percentage(self) -> Decimal:
+        return discount_percentage(self.regular_price, self.promotional_price)
+
+    @property
+    def savings(self) -> Decimal:
+        return self.regular_price - self.promotional_price
+
+    def clean(self):
+        errors = {}
+        if not self.image:
+            errors["image"] = "La promoción requiere una imagen."
+        for prefix in ("primary", "secondary"):
+            text = getattr(self, f"{prefix}_button_text")
+            url = getattr(self, f"{prefix}_button_url")
+            if bool(text.strip()) != bool(url):
+                errors[f"{prefix}_button_url"] = (
+                    "Completa el texto y el enlace del botón, o deja ambos vacíos."
+                )
+            try:
+                validate_promotion_link(url)
+            except ValidationError as exc:
+                errors[f"{prefix}_button_url"] = exc.messages
+        if errors:
+            raise ValidationError(errors)
+
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name

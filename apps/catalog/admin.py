@@ -5,7 +5,7 @@ from unfold.admin import ModelAdmin, TabularInline
 
 from apps.inventory.models import Inventory
 
-from .models import Brand, Category, Product, ProductImage, ProductVariant
+from .models import Brand, Category, MainPromotion, Product, ProductImage, ProductVariant
 
 
 @admin.register(Category)
@@ -144,3 +144,78 @@ class ImageAdmin(ModelAdmin):
     list_display = ["product", "variant", "alt_text", "is_primary", "sort_order"]
     search_fields = ["product__name", "alt_text"]
     autocomplete_fields = ["product", "variant"]
+
+
+@admin.register(MainPromotion)
+class MainPromotionAdmin(ModelAdmin):
+    list_display = [
+        "name",
+        "variant",
+        "regular_price",
+        "promotional_price",
+        "discount_percentage",
+        "sort_order",
+        "is_active",
+    ]
+    list_editable = ["sort_order", "is_active"]
+    search_fields = [
+        "name",
+        "caption",
+        "variant__sku",
+        "variant__product__name",
+        "variant__product__brand__name",
+    ]
+    list_filter = ["is_active", "variant__product__category", "variant__product__brand"]
+    autocomplete_fields = ["variant"]
+    readonly_fields = [
+        "id",
+        "regular_price",
+        "promotional_price",
+        "discount_percentage",
+        "savings",
+        "image_preview",
+        "created_at",
+        "updated_at",
+    ]
+    list_select_related = ["variant__product__brand"]
+    fieldsets = (
+        ("Contenido del banner", {"fields": ("name", "caption", "badge_text", "shipping_text")}),
+        (
+            "Producto y precios",
+            {
+                "fields": (
+                    "variant",
+                    "regular_price",
+                    "promotional_price",
+                    "discount_percentage",
+                    "savings",
+                ),
+                "description": "Edita price y compare_at_price en la variante. Así el banner muestra el mismo precio que cobra el checkout.",
+            },
+        ),
+        ("Imagen de la promoción", {"fields": ("image", "image_alt", "image_preview")}),
+        (
+            "Botones del banner",
+            {
+                "fields": (
+                    "primary_button_text",
+                    "primary_button_url",
+                    "secondary_button_text",
+                    "secondary_button_url",
+                ),
+                "description": "Cada botón requiere texto y enlace. Se permiten rutas como /products?category=laptops o enlaces HTTPS.",
+            },
+        ),
+        ("Publicación", {"fields": ("sort_order", "is_active")}),
+        ("Auditoría", {"fields": ("id", "created_at", "updated_at"), "classes": ("collapse",)}),
+    )
+
+    @admin.display(description="Vista previa")
+    def image_preview(self, obj):
+        if obj and obj.image:
+            return format_html(
+                '<img src="{}" alt="{}" style="max-width:360px;max-height:200px;object-fit:contain;border-radius:10px">',
+                obj.image.url,
+                obj.image_alt,
+            )
+        return "Guarda una imagen para ver la vista previa."

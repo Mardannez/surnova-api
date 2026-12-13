@@ -84,6 +84,9 @@ UNFOLD = {
                 "title": "Catálogo",
                 "items": [
                     nav_item("Productos", "inventory_2", "catalog", "product"),
+                    nav_item(
+                        "Promociones principales", "view_carousel", "catalog", "mainpromotion"
+                    ),
                     nav_item("Categorías", "category", "catalog", "category"),
                     nav_item("Marcas", "layers", "catalog", "brand"),
                     nav_item("Variantes", "style", "catalog", "productvariant"),

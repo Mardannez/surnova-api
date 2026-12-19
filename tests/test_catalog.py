@@ -11,6 +11,18 @@ from common.validators import validate_image
 pytestmark = pytest.mark.django_db
 
 
+@pytest.mark.parametrize(
+    ("stock", "on_request", "expected"),
+    [(0, False, "Agotado"), (0, True, "Bajo pedido"), (1, True, "Disponible")],
+)
+def test_variant_availability(api, variant_factory, stock, on_request, expected):
+    variant = variant_factory(stock=stock, allow_on_request=on_request)
+    detail = api.get(f"/api/v1/products/{variant.product.slug}/").json()
+    listing = api.get("/api/v1/products/").json()["results"][0]
+    for product in (detail, listing):
+        assert product["variants"][0]["availability"] == expected
+
+
 def test_product_filters_search_and_ordering(api, variant_factory):
     cheap = variant_factory(price="100.00", featured=True, product_name="Algodón")
     expensive = variant_factory(price="400.00", product_name="Abrigo")

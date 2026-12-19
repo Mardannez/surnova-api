@@ -16,9 +16,13 @@ class BrandSerializer(serializers.ModelSerializer):
 
 
 class VariantSerializer(serializers.ModelSerializer):
+    availability = serializers.ChoiceField(
+        choices=["Disponible", "Agotado", "Bajo pedido"], read_only=True
+    )
+
     class Meta:
         model = ProductVariant
-        fields = ["id", "sku", "name", "price", "compare_at_price", "attributes"]
+        fields = ["id", "sku", "name", "price", "compare_at_price", "attributes", "availability"]
 
 
 class ImageSerializer(serializers.ModelSerializer):

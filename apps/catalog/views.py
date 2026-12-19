@@ -83,7 +83,12 @@ class ProductViewSet(viewsets.ReadOnlyModelViewSet):
             .filter(price__isnull=False)
             .select_related("category", "brand")
             .prefetch_related(
-                Prefetch("variants", queryset=ProductVariant.objects.filter(is_active=True)),
+                Prefetch(
+                    "variants",
+                    queryset=ProductVariant.objects.filter(is_active=True).select_related(
+                        "inventory"
+                    ),
+                ),
                 Prefetch(
                     "images",
                     queryset=ProductImage.objects.filter(

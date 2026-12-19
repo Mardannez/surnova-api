@@ -133,9 +133,9 @@ class ProductAdmin(ModelAdmin):
 
 @admin.register(ProductVariant)
 class VariantAdmin(ModelAdmin):
-    list_display = ["sku", "product", "name", "price", "is_active"]
+    list_display = ["sku", "product", "name", "price", "allow_on_request", "is_active"]
     search_fields = ["sku", "name", "product__name"]
-    list_filter = ["is_active"]
+    list_filter = ["is_active", "allow_on_request"]
     autocomplete_fields = ["product"]
 
 

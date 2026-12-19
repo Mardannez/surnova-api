@@ -74,7 +74,19 @@ class ProductVariant(TimestampedModel):
         validators=[MinValueValidator(Decimal("0.01"))],
     )
     attributes = models.JSONField(default=dict, blank=True)
+    allow_on_request = models.BooleanField(
+        "Permitir bajo pedido",
+        default=False,
+        help_text="Sin unidades disponibles, permite consultar la disponibilidad de esta variante.",
+    )
     is_active = models.BooleanField(default=True)
+
+    @property
+    def availability(self):
+        inventory = getattr(self, "inventory", None)
+        if inventory and inventory.quantity_available > 0:
+            return "Disponible"
+        return "Bajo pedido" if self.allow_on_request else "Agotado"
 
     class Meta:
         ordering = ["sku"]

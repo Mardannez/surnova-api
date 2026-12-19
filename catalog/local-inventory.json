@@ -1,0 +1,702 @@
+[
+  {
+    "category": "Laptops",
+    "brand": "Apple",
+    "model": "MacBook Air M1",
+    "price": 18500,
+    "attributes": {
+      "Tamaño de pantalla": "13.3 pulgadas",
+      "Chip": "M1",
+      "Almacenamiento": "256 GB"
+    },
+    "source": "https://support.apple.com/es-es/111883",
+    "image": "catalog-0-0.png",
+    "description": "Portátil ligero para estudio y trabajo diario. El almacenamiento SSD guarda las aplicaciones y los archivos de esta configuración."
+  },
+  {
+    "category": "Laptops",
+    "brand": "Apple",
+    "model": "MacBook Air M2 de 13 pulgadas",
+    "price": 23900,
+    "attributes": {
+      "Tamaño de pantalla": "13.6 pulgadas",
+      "Chip": "M2",
+      "Almacenamiento": "256 GB"
+    },
+    "source": "https://support.apple.com/es-es/111867",
+    "image": "catalog-0-1.png",
+    "description": "Pantalla de 13.6 pulgadas en un equipo compacto para llevar entre casa y oficina."
+  },
+  {
+    "category": "Laptops",
+    "brand": "Apple",
+    "model": "MacBook Air M2 de 15 pulgadas",
+    "price": 27900,
+    "attributes": {
+      "Tamaño de pantalla": "15.3 pulgadas",
+      "Chip": "M2",
+      "Almacenamiento": "256 GB"
+    },
+    "source": "https://support.apple.com/es-es/111346",
+    "image": "catalog-0-2.png",
+    "description": "La pantalla de 15.3 pulgadas ofrece más espacio para documentos, hojas de cálculo y videollamadas."
+  },
+  {
+    "category": "Laptops",
+    "brand": "Apple",
+    "model": "MacBook Pro M1 de 13 pulgadas",
+    "price": 22900,
+    "attributes": {
+      "Tamaño de pantalla": "13.3 pulgadas",
+      "Chip": "M1",
+      "Almacenamiento": "256 GB"
+    },
+    "source": "https://support.apple.com/es-es/111893",
+    "image": "catalog-0-3.png",
+    "description": "Portátil con refrigeración activa para sesiones prolongadas de compilación o edición."
+  },
+  {
+    "category": "Laptops",
+    "brand": "Apple",
+    "model": "MacBook Pro M2 de 13 pulgadas",
+    "price": 26900,
+    "attributes": {
+      "Tamaño de pantalla": "13.3 pulgadas",
+      "Chip": "M2",
+      "Almacenamiento": "256 GB"
+    },
+    "source": "https://support.apple.com/es-es/111869",
+    "image": "catalog-0-4.png",
+    "description": "Equipo compacto con chip M2 y refrigeración activa para trabajo creativo."
+  },
+  {
+    "category": "Computadoras",
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi 5",
+    "price": 2800,
+    "attributes": {
+      "Memoria": "8 GB",
+      "Procesador": "Cortex-A76",
+      "Detalle del procesador": "2.4 GHz"
+    },
+    "source": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-10-raspberry-pi-5-product-brief.pdf",
+    "image": "catalog-1-0.png",
+    "description": "Computadora de placa única para proyectos de escritorio, programación y automatización."
+  },
+  {
+    "category": "Computadoras",
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi 4 Model B",
+    "price": 2100,
+    "attributes": {
+      "Memoria": "4 GB",
+      "Procesador": "Cortex-A72",
+      "Detalle del procesador": "4 núcleos"
+    },
+    "source": "https://www.raspberrypi.com/products//raspberry-pi-4-model-b/specifications/",
+    "image": "catalog-1-1.png",
+    "description": "Placa compacta con salida micro HDMI para montar un escritorio o un servidor doméstico."
+  },
+  {
+    "category": "Computadoras",
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi 400",
+    "price": 2900,
+    "attributes": {
+      "Memoria": "4 GB",
+      "Procesador": "Cortex-A72",
+      "Detalle del procesador": "1.8 GHz"
+    },
+    "source": "https://www.raspberrypi.com/products//raspberry-pi-400/specifications/",
+    "image": "catalog-1-2.png",
+    "description": "Computadora integrada en un teclado para aprender programación con un monitor externo."
+  },
+  {
+    "category": "Computadoras",
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi 500",
+    "price": 3900,
+    "attributes": {
+      "Memoria": "8 GB",
+      "Procesador": "Cortex-A76",
+      "Detalle del procesador": "2.4 GHz"
+    },
+    "source": "https://www.raspberrypi.com/products/raspberry-pi-500/",
+    "image": "catalog-1-3.png",
+    "description": "Equipo de escritorio integrado en un teclado con 8 GB de memoria para multitarea."
+  },
+  {
+    "category": "Computadoras",
+    "brand": "Raspberry Pi",
+    "model": "Raspberry Pi Zero 2 W",
+    "price": 850,
+    "attributes": {
+      "Memoria": "512 MB",
+      "Procesador": "Cortex-A53",
+      "Detalle del procesador": "1 GHz"
+    },
+    "source": "https://www.raspberrypi.com/documentation/computers/zero.html",
+    "image": "catalog-1-4.png",
+    "description": "Placa compacta para proyectos embebidos que requieren conectividad inalámbrica."
+  },
+  {
+    "category": "Gaming",
+    "brand": "Sony",
+    "model": "DualSense Wireless Controller",
+    "price": 1850,
+    "attributes": {
+      "Plataforma": "PS5",
+      "Conectividad": "Bluetooth",
+      "Característica": "Respuesta háptica"
+    },
+    "source": "https://www.playstation.com/en-us/accessories/dualsense-wireless-controller/",
+    "image": "catalog-2-0.png",
+    "description": "Control inalámbrico con vibración háptica para juegos compatibles de PS5."
+  },
+  {
+    "category": "Gaming",
+    "brand": "Sony",
+    "model": "DualSense Edge",
+    "price": 5490,
+    "attributes": {
+      "Plataforma": "PS5",
+      "Conectividad": "Bluetooth",
+      "Característica": "Perfiles de control"
+    },
+    "source": "https://www.playstation.com/en-gb/accessories/dualsense-edge-wireless-controller/buy-now/",
+    "image": "catalog-2-1.png",
+    "description": "Control para configurar perfiles y adaptar la asignación de botones a cada juego."
+  },
+  {
+    "category": "Gaming",
+    "brand": "Sony",
+    "model": "PlayStation Portal",
+    "price": 5650,
+    "attributes": {
+      "Plataforma": "Uso a distancia de PS5",
+      "Conectividad": "Wi-Fi",
+      "Característica": "Pantalla LCD de 8 pulgadas"
+    },
+    "source": "https://www.playstation.com/en-us/accessories/playstation-portal-remote-player/",
+    "image": "catalog-2-2.png",
+    "description": "Reproductor portátil para acceder por Wi-Fi a juegos compatibles mediante el uso a distancia."
+  },
+  {
+    "category": "Gaming",
+    "brand": "Sony",
+    "model": "Pulse Elite",
+    "price": 3950,
+    "attributes": {
+      "Plataforma": "PS5",
+      "Conectividad": "PlayStation Link",
+      "Característica": "Transductores magnéticos planos"
+    },
+    "source": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/accessories/ps5-accessories/pulse-elite-wireless-headset/CFI-ZWH2_Pulse_Elite_Safety_Guide_Web%24en.pdf#page=1",
+    "image": "catalog-2-3.png",
+    "description": "Auriculares de diadema para escuchar el juego y participar en el chat de voz."
+  },
+  {
+    "category": "Gaming",
+    "brand": "Sony",
+    "model": "Pulse Explore",
+    "price": 4990,
+    "attributes": {
+      "Plataforma": "PS5",
+      "Conectividad": "PlayStation Link",
+      "Característica": "Auriculares intrauditivos"
+    },
+    "source": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/accessories/ps5-accessories/pulse-explore-wireless-earbuds/EN_FR_AMER_PULSE_Explore_Safety_Guide_Web.pdf#page=1",
+    "image": "catalog-2-4.png",
+    "description": "Auriculares intrauditivos con estuche de carga para juego portátil."
+  },
+  {
+    "category": "Componentes",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600",
+    "price": 3250,
+    "attributes": {
+      "Núcleos": "6",
+      "Hilos": "12",
+      "Zócalo": "AM4"
+    },
+    "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html",
+    "image": "catalog-3-0.png",
+    "description": "Procesador de escritorio para actualizar equipos AM4 con gráfica dedicada."
+  },
+  {
+    "category": "Componentes",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X",
+    "price": 4600,
+    "attributes": {
+      "Núcleos": "8",
+      "Hilos": "16",
+      "Zócalo": "AM4"
+    },
+    "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html",
+    "image": "catalog-3-1.png",
+    "description": "Ocho núcleos para combinar juegos y aplicaciones de creación de contenido."
+  },
+  {
+    "category": "Componentes",
+    "brand": "AMD",
+    "model": "Ryzen 9 5900X",
+    "price": 6800,
+    "attributes": {
+      "Núcleos": "12",
+      "Hilos": "24",
+      "Zócalo": "AM4"
+    },
+    "source": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html",
+    "image": "catalog-3-2.png",
+    "description": "Doce núcleos para renderizado y otras tareas con ejecución en paralelo."
+  },
+  {
+    "category": "Componentes",
+    "brand": "AMD",
+    "model": "Ryzen 5 7600",
+    "price": 5400,
+    "attributes": {
+      "Núcleos": "6",
+      "Hilos": "12",
+      "Zócalo": "AM5"
+    },
+    "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+    "image": "catalog-3-3.png",
+    "description": "Procesador para equipos AM5 con memoria DDR5."
+  },
+  {
+    "category": "Componentes",
+    "brand": "AMD",
+    "model": "Ryzen 7 7700",
+    "price": 7800,
+    "attributes": {
+      "Núcleos": "8",
+      "Hilos": "16",
+      "Zócalo": "AM5"
+    },
+    "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700.html",
+    "image": "catalog-3-4.png",
+    "description": "Procesador de ocho núcleos para una estación AM5 de uso mixto."
+  },
+  {
+    "category": "Monitores",
+    "brand": "LG",
+    "model": "UltraGear 27GP850-B",
+    "price": 10500,
+    "attributes": {
+      "Tamaño de pantalla": "27 pulgadas",
+      "Resolución": "2560 × 1440",
+      "Panel": "Nano IPS"
+    },
+    "source": "https://www.lg.com/us/monitors/lg-27gp850-b-gaming-monitor",
+    "image": "catalog-4-0.png",
+    "description": "Monitor QHD para juegos y trabajo con más espacio que una pantalla Full HD."
+  },
+  {
+    "category": "Monitores",
+    "brand": "LG",
+    "model": "UltraGear 24GN600-B",
+    "price": 5200,
+    "attributes": {
+      "Tamaño de pantalla": "23.8 pulgadas",
+      "Resolución": "1920 × 1080",
+      "Panel": "IPS"
+    },
+    "source": "https://www.lg.com/mx/monitores/monitores-full-hd-qhd/24gn600-b/",
+    "image": "catalog-4-1.png",
+    "description": "Monitor Full HD compacto para un escritorio con espacio limitado."
+  },
+  {
+    "category": "Monitores",
+    "brand": "LG",
+    "model": "UltraGear 27GN950-B",
+    "price": 18900,
+    "attributes": {
+      "Tamaño de pantalla": "27 pulgadas",
+      "Resolución": "3840 × 2160",
+      "Panel": "Nano IPS"
+    },
+    "source": "https://www.lg.com/us/monitors/lg-27gn950-b-gaming-monitor",
+    "image": "catalog-4-2.png",
+    "description": "Pantalla 4K para juegos y contenido con alto nivel de detalle."
+  },
+  {
+    "category": "Monitores",
+    "brand": "LG",
+    "model": "UltraGear 32GN650-B",
+    "price": 8300,
+    "attributes": {
+      "Tamaño de pantalla": "31.5 pulgadas",
+      "Resolución": "2560 × 1440",
+      "Panel": "VA"
+    },
+    "source": "https://www.lg.com/us/monitors/lg-32gn650-b-gaming-monitor",
+    "image": "catalog-4-3.png",
+    "description": "Monitor QHD de gran formato con panel VA."
+  },
+  {
+    "category": "Monitores",
+    "brand": "LG",
+    "model": "UltraGear 34GN850-B",
+    "price": 16500,
+    "attributes": {
+      "Tamaño de pantalla": "34 pulgadas",
+      "Resolución": "3440 × 1440",
+      "Panel": "Nano IPS"
+    },
+    "source": "https://www.lg.com/us/monitors/lg-34gn850-b-gaming-monitor",
+    "image": "catalog-4-4.png",
+    "description": "Pantalla ultraancha para ampliar el campo de visión en juegos compatibles."
+  },
+  {
+    "category": "Periféricos",
+    "brand": "Logitech",
+    "model": "MX Master 3S",
+    "price": 2550,
+    "attributes": {
+      "Tipo de dispositivo": "Ratón",
+      "Conectividad": "Bluetooth / Logi Bolt",
+      "Característica": "Sensor óptico"
+    },
+    "source": "https://www.logitech.com/en-us/shop/p/mx-master-3s.910-006559",
+    "image": "catalog-5-0.png",
+    "description": "Ratón ergonómico para escritorio con rueda de desplazamiento MagSpeed."
+  },
+  {
+    "category": "Periféricos",
+    "brand": "Logitech",
+    "model": "MX Keys Mini",
+    "price": 2350,
+    "attributes": {
+      "Tipo de dispositivo": "Teclado",
+      "Conectividad": "Bluetooth",
+      "Característica": "Formato compacto"
+    },
+    "source": "https://www.logitech.com/es-es/shop/p/mx-keys-mini.920-010490",
+    "image": "catalog-5-1.png",
+    "description": "Teclado inalámbrico compacto que deja más espacio para el ratón."
+  },
+  {
+    "category": "Periféricos",
+    "brand": "Logitech",
+    "model": "C920s HD Pro",
+    "price": 2100,
+    "attributes": {
+      "Tipo de dispositivo": "Cámara web",
+      "Conectividad": "USB",
+      "Característica": "1080p a 30 fps"
+    },
+    "source": "https://www.logitech.com/es-es/shop/p/c920s-pro-hd-webcam.960-001252",
+    "image": "catalog-5-2.png",
+    "description": "Cámara web Full HD para reuniones y transmisión de video."
+  },
+  {
+    "category": "Periféricos",
+    "brand": "Logitech",
+    "model": "M185",
+    "price": 350,
+    "attributes": {
+      "Tipo de dispositivo": "Ratón",
+      "Conectividad": "Receptor USB",
+      "Característica": "Pila AA"
+    },
+    "source": "https://www.logitech.com/en-us/shop/p/m185-wireless-mouse",
+    "image": "catalog-5-3.png",
+    "description": "Ratón compacto con receptor inalámbrico para equipos con puerto USB."
+  },
+  {
+    "category": "Periféricos",
+    "brand": "Logitech",
+    "model": "K120",
+    "price": 280,
+    "attributes": {
+      "Tipo de dispositivo": "Teclado",
+      "Conectividad": "USB",
+      "Característica": "Tamaño completo"
+    },
+    "source": "https://www.logitech.com/en-us/shop/p/k120-usb-standard-computer",
+    "image": "catalog-5-4.png",
+    "description": "Teclado de escritorio con conexión por cable y bloque numérico."
+  },
+  {
+    "category": "Almacenamiento",
+    "brand": "Samsung",
+    "model": "990 PRO 2 TB",
+    "price": 4200,
+    "attributes": {
+      "Capacidad": "2 TB",
+      "Interfaz": "PCIe 4.0 x4",
+      "Formato": "M.2 2280"
+    },
+    "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0_10129514072296.pdf",
+    "image": "catalog-6-0.png",
+    "description": "SSD interno de alto rendimiento para equipos compatibles con NVMe."
+  },
+  {
+    "category": "Almacenamiento",
+    "brand": "Samsung",
+    "model": "980 PRO 1 TB",
+    "price": 2650,
+    "attributes": {
+      "Capacidad": "1 TB",
+      "Interfaz": "PCIe 4.0 x4",
+      "Formato": "M.2 2280"
+    },
+    "source": "https://image.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1.pdf#page=3",
+    "image": "catalog-6-1.png",
+    "description": "SSD interno para ampliar el almacenamiento en una ranura M.2 NVMe."
+  },
+  {
+    "category": "Almacenamiento",
+    "brand": "Samsung",
+    "model": "870 EVO 1 TB",
+    "price": 2250,
+    "attributes": {
+      "Capacidad": "1 TB",
+      "Interfaz": "SATA 6 Gb/s",
+      "Formato": "2.5 pulgadas"
+    },
+    "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500071091.pdf#page=3",
+    "image": "catalog-6-2.png",
+    "description": "SSD SATA para actualizar equipos con bahía de 2.5 pulgadas."
+  },
+  {
+    "category": "Almacenamiento",
+    "brand": "Samsung",
+    "model": "Portable SSD T7 1 TB",
+    "price": 2450,
+    "attributes": {
+      "Capacidad": "1 TB",
+      "Interfaz": "USB 3.2 Gen 2",
+      "Formato": "Externo"
+    },
+    "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_Portable_SSD_T7_Datasheet_Rev2.0.pdf#page=3",
+    "image": "catalog-6-3.png",
+    "description": "SSD portátil para transportar proyectos y copias de archivos por USB."
+  },
+  {
+    "category": "Almacenamiento",
+    "brand": "Samsung",
+    "model": "Portable SSD T7 Shield 2 TB",
+    "price": 4650,
+    "attributes": {
+      "Capacidad": "2 TB",
+      "Interfaz": "USB 3.2 Gen 2",
+      "Formato": "Externo IP65"
+    },
+    "source": "https://www.samsung.com/us/memory-storage/portable-ssd/portable-ssd-t7-shield-usb-3-2-2tb-black-sku-mu-pe2t0s-am/",
+    "image": "catalog-6-4.png",
+    "description": "SSD portátil con cubierta protectora para el traslado frecuente de archivos."
+  },
+  {
+    "category": "Redes",
+    "brand": "TP-Link",
+    "model": "Archer AX55",
+    "price": 2750,
+    "attributes": {
+      "Tipo de dispositivo": "Enrutador",
+      "Tecnología": "Wi-Fi 6",
+      "Configuración": "AX3000"
+    },
+    "source": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/",
+    "image": "catalog-7-0.png",
+    "description": "Enrutador de doble banda para conectar equipos Wi-Fi 6 en casa u oficina."
+  },
+  {
+    "category": "Redes",
+    "brand": "TP-Link",
+    "model": "Archer AX10",
+    "price": 1750,
+    "attributes": {
+      "Tipo de dispositivo": "Enrutador",
+      "Tecnología": "Wi-Fi 6",
+      "Configuración": "AX1500"
+    },
+    "source": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax10/",
+    "image": "catalog-7-1.png",
+    "description": "Enrutador Wi-Fi 6 de entrada para una red doméstica de doble banda."
+  },
+  {
+    "category": "Redes",
+    "brand": "TP-Link",
+    "model": "Deco X20",
+    "price": 2800,
+    "attributes": {
+      "Tipo de dispositivo": "Sistema en malla",
+      "Tecnología": "Wi-Fi 6",
+      "Configuración": "AX1800"
+    },
+    "source": "https://www.tp-link.com/us/deco-mesh-wifi/product-family/deco-x20/",
+    "image": "catalog-7-2.png",
+    "description": "Unidad de red en malla que permite ampliar la cobertura con otros nodos Deco."
+  },
+  {
+    "category": "Redes",
+    "brand": "TP-Link",
+    "model": "TL-SG105",
+    "price": 580,
+    "attributes": {
+      "Tipo de dispositivo": "Conmutador",
+      "Tecnología": "Gigabit Ethernet",
+      "Configuración": "5 puertos"
+    },
+    "source": "https://www.tp-link.com/us/business-networking/unmanaged-switch/tl-sg105/",
+    "image": "catalog-7-3.png",
+    "description": "Conmutador de escritorio para ampliar una red cableada con cinco puertos."
+  },
+  {
+    "category": "Redes",
+    "brand": "TP-Link",
+    "model": "TL-SG108",
+    "price": 850,
+    "attributes": {
+      "Tipo de dispositivo": "Conmutador",
+      "Tecnología": "Gigabit Ethernet",
+      "Configuración": "8 puertos"
+    },
+    "source": "https://www.tp-link.com/us/business-networking/soho-switch-unmanaged/tl-sg108/",
+    "image": "catalog-7-4.png",
+    "description": "Conmutador de escritorio para conectar hasta ocho enlaces Ethernet."
+  },
+  {
+    "category": "Impresión",
+    "brand": "Epson",
+    "model": "EcoTank L3210",
+    "price": 4850,
+    "attributes": {
+      "Tipo de dispositivo": "Multifunción",
+      "Conectividad": "USB",
+      "Característica": "Color"
+    },
+    "source": "https://files.support.epson.com/docid/cpd6/cpd60182.pdf#page=189",
+    "image": "catalog-8-0.png",
+    "description": "Equipo de tanque recargable para imprimir, copiar y escanear desde un escritorio."
+  },
+  {
+    "category": "Impresión",
+    "brand": "Epson",
+    "model": "EcoTank L3251",
+    "price": 6450,
+    "attributes": {
+      "Tipo de dispositivo": "Multifunción",
+      "Conectividad": "Wi-Fi / USB",
+      "Característica": "Color"
+    },
+    "source": "https://files.support.epson.com/docid/cpd6/cpd60186.pdf#page=221",
+    "image": "catalog-8-1.png",
+    "description": "Multifunción de tanque recargable para compartir la impresión por Wi-Fi."
+  },
+  {
+    "category": "Impresión",
+    "brand": "Epson",
+    "model": "EcoTank L4260",
+    "price": 8250,
+    "attributes": {
+      "Tipo de dispositivo": "Multifunción",
+      "Conectividad": "Wi-Fi / USB",
+      "Característica": "Dúplex automático"
+    },
+    "source": "https://files.support.epson.com/docid/cpd5/cpd59901.pdf#page=262",
+    "image": "catalog-8-2.png",
+    "description": "Multifunción con impresión automática a doble cara para documentos de oficina."
+  },
+  {
+    "category": "Impresión",
+    "brand": "Epson",
+    "model": "EcoTank L6270",
+    "price": 11500,
+    "attributes": {
+      "Tipo de dispositivo": "Multifunción",
+      "Conectividad": "Wi-Fi / Ethernet",
+      "Característica": "Alimentador automático"
+    },
+    "source": "https://files.support.epson.com/docid/cpd6/cpd60179.pdf#page=283",
+    "image": "catalog-8-3.png",
+    "description": "Equipo de oficina con alimentador automático para procesar documentos de varias páginas."
+  },
+  {
+    "category": "Impresión",
+    "brand": "Epson",
+    "model": "EcoTank L1250",
+    "price": 4190,
+    "attributes": {
+      "Tipo de dispositivo": "Impresora",
+      "Conectividad": "Wi-Fi / USB",
+      "Característica": "Color"
+    },
+    "source": "https://files.support.epson.com/docid/cpd6/cpd61841/source/printers/source/specifications/reference/l1250/spex_electrical_printer_l1250.html",
+    "image": "catalog-8-4.png",
+    "description": "Impresora de tanque recargable para documentos y gráficos a color."
+  },
+  {
+    "category": "Accesorios",
+    "brand": "Apple",
+    "model": "Magic Trackpad USB-C",
+    "price": 3490,
+    "attributes": {
+      "Tipo de dispositivo": "Panel táctil",
+      "Interfaz": "USB-C / Bluetooth",
+      "Característica": "Multi-Touch"
+    },
+    "source": "https://support.apple.com/en-gb/121932",
+    "image": "catalog-9-0.png",
+    "description": "Superficie de control con gestos Multi-Touch para equipos compatibles."
+  },
+  {
+    "category": "Accesorios",
+    "brand": "Apple",
+    "model": "USB-C Digital AV Multiport Adapter",
+    "price": 1950,
+    "attributes": {
+      "Tipo de dispositivo": "Adaptador",
+      "Interfaz": "USB-C",
+      "Característica": "HDMI y USB-A"
+    },
+    "source": "https://www.apple.com/shop/product/mw5m3am/a/usb-c-digital-av-multiport-adapter",
+    "image": "catalog-9-1.png",
+    "description": "Adaptador para conectar una pantalla HDMI y un dispositivo USB a un puerto USB-C."
+  },
+  {
+    "category": "Accesorios",
+    "brand": "Apple",
+    "model": "USB-C to USB Adapter",
+    "price": 690,
+    "attributes": {
+      "Tipo de dispositivo": "Adaptador",
+      "Interfaz": "USB-C",
+      "Característica": "USB-A"
+    },
+    "source": "https://www.apple.com/shop/product/mw5l3am/a/usb-c-to-usb-adapter",
+    "image": "catalog-9-2.png",
+    "description": "Permite conectar un periférico USB-A a un equipo con USB-C."
+  },
+  {
+    "category": "Accesorios",
+    "brand": "Apple",
+    "model": "USB SuperDrive",
+    "price": 2150,
+    "attributes": {
+      "Tipo de dispositivo": "Unidad óptica",
+      "Interfaz": "USB-A",
+      "Característica": "CD y DVD"
+    },
+    "source": "https://support.apple.com/es-es/102181",
+    "image": "catalog-9-3.png",
+    "description": "Unidad óptica externa para leer y grabar discos compatibles."
+  },
+  {
+    "category": "Accesorios",
+    "brand": "Apple",
+    "model": "USB-C to SD Card Reader",
+    "price": 1100,
+    "attributes": {
+      "Tipo de dispositivo": "Lector de tarjetas",
+      "Interfaz": "USB-C",
+      "Característica": "SD UHS-II"
+    },
+    "source": "https://www.apple.com/shop/product/mw653am/a/usb-c-to-sd-card-reader",
+    "image": "catalog-9-4.png",
+    "description": "Lector para transferir fotos y videos desde tarjetas SD a equipos con USB-C."
+  }
+]

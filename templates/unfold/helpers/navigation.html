@@ -1,0 +1,22 @@
+{% load unfold %}
+
+<nav id="nav-sidebar-inner" class="bg-base-50 flex flex-col min-h-screen dark:text-font-default-dark dark:bg-base-950/20 {% element_classes 'navigation_inner' %}">
+  {% include "unfold/helpers/navigation_header.html" %}
+  {% include "unfold/helpers/search.html" %}
+
+  {% if sidebar_navigation %}
+    {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+  {% else %}
+    {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
+  {% endif %}
+
+  {% include "unfold/helpers/navigation_user.html" %}
+
+  <form class="sn-mobile-logout" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit">
+      <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+      Cerrar sesión
+    </button>
+  </form>
+</nav>

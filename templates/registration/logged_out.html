@@ -1,10 +1,18 @@
 {% extends "unfold/layouts/unauthenticated.html" %}
 
-{% load unfold %}
+{% load static unfold %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'surnova/admin-logout.css' %}">
+{% endblock %}
 
 {% block base %}
   <main class="sn-logout-page">
     <section class="sn-logout-card" aria-labelledby="logout-title">
+      <div class="sn-logout-brand">
+        <img src="{% static 'surnova/isotipo_transparente.svg' %}" width="36" height="36" alt="SURNOVA TECH">
+      </div>
       <h1 id="logout-title">Sesión cerrada</h1>
       {% url "admin:login" as login_url %}
       {% component "unfold/components/button.html" with href=login_url variant="primary" class="w-full" %}

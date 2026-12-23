@@ -1,0 +1,41 @@
+.sn-logout-page {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  background: radial-gradient(ellipse at top left, #27314a, #19192b 72%);
+}
+
+.sn-logout-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  padding: clamp(22px, 6vw, 32px);
+  border-radius: 18px;
+  background: #fff;
+  color: #19192b;
+  text-align: center;
+  box-shadow: 0 24px 60px #0004;
+}
+
+.sn-logout-brand {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  background: #19192b;
+}
+
+.sn-logout-card h1 {
+  margin: 0 0 22px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.sn-logout-card > a {
+  min-height: 44px;
+}

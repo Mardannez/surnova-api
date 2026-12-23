@@ -36,8 +36,42 @@ def test_admin_logout_renders_one_compact_card_and_ends_session(client, admin_us
     assert content.count('class="sn-logout-card"') == 1
     assert 'id="page"' not in content
     assert "Sesión cerrada" in content
+    assert static("surnova/admin-logout.css") in content
+    assert finders.find("surnova/admin-logout.css")
     assert 'href="/admin/login/"' in content
     assert client.get("/admin/").url == "/admin/login/?next=/admin/"
+
+
+@pytest.mark.parametrize(
+    ("next_url", "expected"),
+    [
+        (None, "/admin/"),
+        ("/", "/admin/"),
+        ("/accounts/profile/", "/admin/"),
+        ("/admin/no-existe/", "/admin/"),
+        ("/admin/autocomplete/", "/admin/"),
+        ("/api/v1/products/", "/admin/"),
+        ("https://example.test/admin/", "/admin/"),
+        ("/admin/orders/order/?status__exact=PENDING", "/admin/orders/order/?status__exact=PENDING"),
+    ],
+)
+def test_admin_login_only_redirects_to_admin_pages(client, admin_user, next_url, expected):
+    login_url = "/admin/login/" if next_url is None else f"/admin/login/?next={next_url}"
+    response = client.post(
+        login_url, {"username": admin_user.email, "password": "Testing-admin-983!"}
+    )
+    assert response.status_code == 302
+    assert response.url == expected
+    assert "no-store" in response["Cache-Control"]
+    assert client.get(response.url).status_code == 200
+
+
+def test_admin_dashboard_has_mobile_logout_form(client, admin_user):
+    client.force_login(admin_user)
+    response = client.get("/admin/")
+    content = response.content.decode()
+    assert 'class="sn-mobile-logout" method="post" action="/admin/logout/"' in content
+    assert "Cerrar sesión" in content
 
 
 def test_dashboard_uses_real_metrics_and_model_permissions(client, admin_user, variant, user):

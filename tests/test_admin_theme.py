@@ -28,6 +28,18 @@ def test_admin_uses_surnova_tech_brand_assets(client, admin_user):
         assert finders.find(f"surnova/{asset}")
 
 
+def test_admin_logout_renders_one_compact_card_and_ends_session(client, admin_user):
+    client.force_login(admin_user)
+    response = client.post("/admin/logout/")
+    assert response.status_code == 200
+    content = response.content.decode()
+    assert content.count('class="sn-logout-card"') == 1
+    assert 'id="page"' not in content
+    assert "Sesión cerrada" in content
+    assert 'href="/admin/login/"' in content
+    assert client.get("/admin/").url == "/admin/login/?next=/admin/"
+
+
 def test_dashboard_uses_real_metrics_and_model_permissions(client, admin_user, variant, user):
     client.force_login(admin_user)
     response = client.get("/admin/")

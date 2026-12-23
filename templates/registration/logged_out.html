@@ -1,0 +1,16 @@
+{% extends "unfold/layouts/unauthenticated.html" %}
+
+{% load unfold %}
+
+{% block base %}
+  <main class="sn-logout-page">
+    <section class="sn-logout-card" aria-labelledby="logout-title">
+      <h1 id="logout-title">Sesión cerrada</h1>
+      {% url "admin:login" as login_url %}
+      {% component "unfold/components/button.html" with href=login_url variant="primary" class="w-full" %}
+        Iniciar sesión de nuevo
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+      {% endcomponent %}
+    </section>
+  </main>
+{% endblock %}

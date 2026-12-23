@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><body style="font-family:Arial,sans-serif;color:#172a25">
+  <h1>Recibimos tu pedido</h1>
+  <p>Pedido <strong>{{ order.public_number }}</strong></p>
+  <p>Enviaremos tu pedido a la siguiente dirección:</p>
+  <p>{{ address.full_name }}<br>{{ address.address_line_1 }}<br>
+    {% if address.address_line_2 %}{{ address.address_line_2 }}<br>{% endif %}
+    {{ address.city }}, {{ address.state }}{% if address.postal_code %} {{ address.postal_code }}{% endif %}, {{ address.country }}</p>
+  <ul>{% for item in items %}
+    <li>{{ item.quantity }} × {{ item.product_name_snapshot }} ({{ item.variant_name_snapshot }}) — L {{ item.line_total }}</li>
+  {% endfor %}</ul>
+  <p><strong>Total del pedido: L {{ order.total }}</strong></p>
+  <p>Gracias por comprar en SURNOVA.</p>
+</body></html>

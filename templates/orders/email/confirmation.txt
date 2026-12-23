@@ -1,0 +1,13 @@
+{% autoescape off %}Recibimos tu pedido {{ order.public_number }}.
+
+Enviaremos tu pedido a la siguiente dirección:
+{{ address.full_name }}
+{{ address.address_line_1 }}
+{% if address.address_line_2 %}{{ address.address_line_2 }}
+{% endif %}{{ address.city }}, {{ address.state }}{% if address.postal_code %} {{ address.postal_code }}{% endif %}, {{ address.country }}
+
+{% for item in items %}{{ item.quantity }} × {{ item.product_name_snapshot }} ({{ item.variant_name_snapshot }}) — L {{ item.line_total }}
+{% endfor %}
+Total del pedido: L {{ order.total }}
+
+Gracias por comprar en SURNOVA.{% endautoescape %}

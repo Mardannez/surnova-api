@@ -11,6 +11,7 @@ from apps.catalog.services.pricing_service import cart_subtotal, line_total
 from apps.inventory.models import InventoryMovement
 from apps.inventory.services.inventory_service import move_stock
 from apps.orders.models import Order, OrderAddress, OrderItem, OrderStatusHistory
+from apps.orders.services.confirmation_email import send_order_confirmation
 from apps.users.models import User
 from common.exceptions import Conflict
 
@@ -57,11 +58,16 @@ def checkout(*, user, idempotency_key: str, data: dict, cart_token=None) -> tupl
         ):
             raise Conflict("El carrito contiene productos no disponibles.")
         item.variant = variant
-    subtotal = cart_subtotal(items)
+    total = cart_subtotal(items)
+    discount_total = sum(
+        ((item.variant.compare_at_price or item.variant.price) - item.variant.price) * item.quantity
+        for item in items
+    )
     order = Order.objects.create(
         user=user,
-        subtotal=subtotal,
-        total=subtotal,
+        subtotal=total + discount_total,
+        discount_total=discount_total,
+        total=total,
         notes=data.get("notes", ""),
         idempotency_key=idempotency_key,
         request_fingerprint=fingerprint,
@@ -93,4 +99,5 @@ def checkout(*, user, idempotency_key: str, data: dict, cart_token=None) -> tupl
     cart.status = Cart.Status.CHECKED_OUT
     cart.save(update_fields=["status", "updated_at"])
     cart.items.all().delete()
+    transaction.on_commit(lambda: send_order_confirmation(order, user.email), robust=True)
     return order, True

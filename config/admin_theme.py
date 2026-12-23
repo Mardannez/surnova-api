@@ -20,16 +20,16 @@ def nav_item(title, icon, app_label, model_name):
 
 
 UNFOLD = {
-    "SITE_TITLE": "SURNOVA · Administración",
-    "SITE_HEADER": "SURNOVA",
+    "SITE_TITLE": "SURNOVA TECH · Administración",
+    "SITE_HEADER": "SURNOVA TECH",
     "SITE_SUBHEADER": "Administración",
     "SITE_URL": lambda request: reverse("admin:index"),
-    "SITE_LOGO": lambda request: static("surnova/favicon.svg"),
+    "SITE_LOGO": lambda request: static("surnova/isotipo_transparente.svg"),
     "SITE_FAVICONS": [
         {
             "rel": "icon",
-            "type": "image/svg+xml",
-            "href": lambda request: static("surnova/favicon.svg"),
+            "type": "image/x-icon",
+            "href": lambda request: static("surnova/favicon.ico"),
         }
     ],
     "THEME": "light",

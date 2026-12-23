@@ -9,6 +9,58 @@ from apps.orders.models import Order
 pytestmark = pytest.mark.django_db
 
 
+def test_checkout_records_catalog_discount_and_admin_shows_historical_totals(
+    customer, variant, filled_cart, address, client, admin_user
+):
+    variant.price = Decimal("17560.00")
+    variant.compare_at_price = Decimal("18900.00")
+    variant.save()
+    response = customer.post(
+        "/api/v1/checkout/", address, format="json", HTTP_IDEMPOTENCY_KEY="catalog-discount"
+    )
+    assert response.status_code == 201
+    data = response.json()
+    assert data["subtotal"] == "37800.00"
+    assert data["discount_total"] == "2680.00"
+    assert data["total"] == "35120.00"
+    assert data["items"][0]["line_total"] == "35120.00"
+
+    client.force_login(admin_user)
+    url = f"/admin/orders/order/{data['id']}/change/"
+    detail = client.get(url)
+    assert detail.status_code == 200
+    assert "Descuento registrado" in detail.content.decode()
+    assert "2680,00" in detail.content.decode()
+    assert detail.context.get("reference_savings") is None
+
+    Order.objects.filter(pk=data["id"]).update(subtotal=Decimal("35120.00"), discount_total=0)
+    detail = client.get(url)
+    assert detail.context["reference_savings"] == Decimal("2680.00")
+    assert "Ahorro frente al precio de referencia actual" in detail.content.decode()
+    assert detail.context["surnova_order"].total == Decimal("35120.00")
+
+
+def test_confirmation_sent_to_customer_once_after_commit(
+    customer, user, filled_cart, address, mailoutbox, django_capture_on_commit_callbacks
+):
+    shipping = address["addresses"][0]
+    shipping["address_line_2"] = "Frente al parque"
+    address["addresses"].insert(0, {**shipping, "address_type": "BILLING", "city": "Otra ciudad"})
+    for status in (201, 200):
+        with django_capture_on_commit_callbacks(execute=True):
+            response = customer.post(
+                "/api/v1/checkout/", address, format="json", HTTP_IDEMPOTENCY_KEY="email"
+            )
+            assert response.status_code == status
+            if status == 201:
+                assert not mailoutbox
+    (message,) = mailoutbox
+    assert message.to == [user.email]
+    for body in (message.body, message.alternatives[0][0]):
+        assert response.json()["public_number"] in body
+        assert "Casa 10" in body and "Frente al parque" in body and "Otra ciudad" not in body
+
+
 def test_checkout_current_prices_snapshots_and_idempotency(customer, variant, filled_cart, address):
     variant.price = Decimal("200.00")
     variant.save()

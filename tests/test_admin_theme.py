@@ -1,5 +1,7 @@
 import pytest
 from django.contrib.auth.models import Permission
+from django.contrib.staticfiles import finders
+from django.templatetags.static import static
 
 from apps.catalog.models import ProductVariant
 from apps.inventory.models import Inventory, InventoryMovement
@@ -7,6 +9,23 @@ from apps.inventory.services.inventory_service import move_stock
 from apps.users.models import User
 
 pytestmark = pytest.mark.django_db
+
+
+def test_admin_uses_surnova_tech_brand_assets(client, admin_user):
+    login = client.get("/admin/login/")
+    assert login.status_code == 200
+    assert static("surnova/logo.svg").encode() in login.content
+    assert static("surnova/favicon.ico").encode() in login.content
+
+    client.force_login(admin_user)
+    for url in ("/admin/", "/admin/orders/order/"):
+        page = client.get(url)
+        assert page.status_code == 200
+        assert static("surnova/isotipo_transparente.svg").encode() in page.content
+        assert static("surnova/favicon.ico").encode() in page.content
+
+    for asset in ("logo.svg", "favicon.ico", "isotipo_transparente.svg"):
+        assert finders.find(f"surnova/{asset}")
 
 
 def test_dashboard_uses_real_metrics_and_model_permissions(client, admin_user, variant, user):

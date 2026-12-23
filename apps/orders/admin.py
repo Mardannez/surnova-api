@@ -1,10 +1,19 @@
 from django.contrib import admin, messages
+from django.contrib.admin.utils import quote, unquote
+from django.core.exceptions import PermissionDenied
+from django.db.models import F
+from django.http import Http404
+from django.shortcuts import redirect
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
 from django.utils.html import format_html
+from django.views.decorators.http import require_POST, require_safe
 from rest_framework.exceptions import APIException
 from unfold.admin import ModelAdmin, TabularInline
 
 from .models import Order, OrderAddress, OrderItem, OrderStatusHistory
 from .services.order_status_service import transition_order
+from .services.whatsapp_confirmation import build_confirmation, shipping_address
 
 
 class ReadOnlyInline(TabularInline):
@@ -35,7 +44,7 @@ class HistoryInline(ReadOnlyInline):
 
 
 def status_action(new_status):
-    @admin.action(description=f"Cambiar a {new_status}", permissions=["change"])
+    @admin.action(description=f"Cambiar a {Order.Status(new_status).label}", permissions=["change"])
     def action(modeladmin, request, queryset):
         for order in queryset.order_by("pk"):
             try:
@@ -63,6 +72,7 @@ class OrderAdmin(ModelAdmin):
     actions = [status_action(s) for s in Order.Status.values if s != "PENDING"]
     exclude = ["idempotency_key", "request_fingerprint"]
     change_form_template = "admin/orders/order/change_form.html"
+    change_list_template = "admin/orders/order/change_list.html"
     list_filter_submit = True
     list_fullwidth = True
     fieldsets = (
@@ -79,6 +89,72 @@ class OrderAdmin(ModelAdmin):
             .get_queryset(request)
             .select_related("user")
             .prefetch_related("items", "addresses", "status_history")
+        )
+
+    def get_urls(self):
+        return [
+            path(
+                "<path:object_id>/confirm/",
+                self.admin_site.admin_view(require_POST(self.confirm_order)),
+                name="orders_order_confirm",
+            ),
+            path(
+                "<path:object_id>/whatsapp-confirmation/",
+                self.admin_site.admin_view(require_safe(self.whatsapp_confirmation)),
+                name="orders_order_whatsapp_confirmation",
+            )
+        ] + super().get_urls()
+
+    def confirm_order(self, request, object_id):
+        order = self.get_object(request, unquote(object_id))
+        if order is None:
+            raise Http404
+        if not self.has_change_permission(request, order):
+            raise PermissionDenied
+        try:
+            transition_order(
+                order_id=order.pk,
+                new_status=Order.Status.CONFIRMED,
+                actor=request.user,
+                notes="Confirmación desde la ficha del pedido",
+            )
+        except APIException as exc:
+            self.message_user(request, str(exc.detail), level=messages.ERROR)
+        else:
+            self.message_user(request, "Pedido confirmado.", level=messages.SUCCESS)
+        return redirect(
+            reverse(
+                "admin:orders_order_change",
+                args=[quote(order.pk)],
+                current_app=self.admin_site.name,
+            )
+        )
+
+    def whatsapp_confirmation(self, request, object_id):
+        order = self.get_object(request, unquote(object_id))
+        if order is None:
+            if not self.has_change_permission(request):
+                raise PermissionDenied
+            raise Http404
+        if not self.has_change_permission(request, order):
+            raise PermissionDenied
+
+        request.current_app = self.admin_site.name
+        return TemplateResponse(
+            request,
+            "admin/orders/order/whatsapp_confirmation.html",
+            {
+                **self.admin_site.each_context(request),
+                "opts": self.model._meta,
+                "title": "Preparar confirmación por WhatsApp",
+                "order": order,
+                "order_url": reverse(
+                    "admin:orders_order_change",
+                    args=[quote(order.pk)],
+                    current_app=self.admin_site.name,
+                ),
+                **build_confirmation(order),
+            },
         )
 
     @admin.display(description="Estado", ordering="status")
@@ -110,12 +186,31 @@ class OrderAdmin(ModelAdmin):
             context.update(
                 {
                     "surnova_order": obj,
-                    "surnova_shipping_address": next(
-                        (a for a in obj.addresses.all() if a.address_type == "SHIPPING"), None
-                    ),
+                    "surnova_shipping_address": shipping_address(obj),
                     "surnova_order_badge": self.status_badge(obj),
                 }
             )
+            if not obj.discount_total:
+                comparable_items = obj.items.filter(
+                    variant__price=F("unit_price"),
+                    variant__compare_at_price__gt=F("unit_price"),
+                ).select_related("variant")
+                context["reference_savings"] = sum(
+                    (item.variant.compare_at_price - item.unit_price) * item.quantity
+                    for item in comparable_items
+                )
+            if self.has_change_permission(request, obj):
+                if obj.status == Order.Status.PENDING:
+                    context["confirm_order_url"] = reverse(
+                        "admin:orders_order_confirm",
+                        args=[quote(obj.pk)],
+                        current_app=self.admin_site.name,
+                    )
+                context["whatsapp_confirmation_url"] = reverse(
+                    "admin:orders_order_whatsapp_confirmation",
+                    args=[quote(obj.pk)],
+                    current_app=self.admin_site.name,
+                )
         return super().render_change_form(request, context, add, change, form_url, obj)
 
     def get_readonly_fields(self, request, obj=None):

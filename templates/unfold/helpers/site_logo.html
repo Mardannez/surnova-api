@@ -1,2 +1,4 @@
-{% load static %}
-<a class="sn-wordmark" href="{% url 'admin:index' %}" aria-label="SURNOVA, inicio"><img src="{% static 'surnova/favicon.svg' %}" alt="" width="32" height="32"><span>SURNOVA</span></a>
+<a class="sn-wordmark" href="{% url 'admin:index' %}" aria-label="{{ site_header }}, inicio">
+  <img src="{{ site_logo }}" alt="" width="32" height="32">
+  <span>{{ site_header }}</span>
+</a>

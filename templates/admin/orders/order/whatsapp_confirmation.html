@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<section class="sn-panel p-6">
+  <h1 class="text-xl font-semibold mb-4">{{ title }}</h1>
+  <p class="mb-4"><a class="underline" href="{{ order_url }}">Volver al pedido {{ order.public_number }}</a></p>
+  {% if message %}
+    <p class="mb-4"><strong>Teléfono de destino:</strong> {{ phone|default:"Sin teléfono" }}</p>
+    <pre class="mb-4 whitespace-pre-wrap break-words font-sans">{{ message }}</pre>
+  {% endif %}
+  {% if warning %}
+    <p class="mb-4" role="alert">{{ warning }}</p>
+    <button type="button" class="sn-primary-button opacity-50 cursor-not-allowed" disabled>Abrir WhatsApp</button>
+  {% else %}
+    <p class="mb-4">Revisa el mensaje y envíalo desde la cuenta de WhatsApp de SURNOVA.</p>
+    <a class="sn-primary-button" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+  {% endif %}
+</section>
+{% endblock %}
